@@ -4,7 +4,8 @@
 <p><a class="btn" id="login" href="#">Login with TikTok</a></p></div>
 <script>
 const p=new URLSearchParams(location.search);
-const CLIENT_KEY='awz4te3mdo5nwd2t';
+// Testphase: Sandbox-Schlüssel. Nach dem TikTok-Audit auf den Production-Schlüssel 'awz4te3mdo5nwd2t' umstellen.
+const CLIENT_KEY='sbawviuqjp3y3tde79';
 const REDIRECT=location.origin+location.pathname;
 const st=Math.random().toString(36).slice(2);
 const a=document.getElementById('login');
