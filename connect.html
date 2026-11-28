@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect TikTok</title><link rel="stylesheet" href="style.css"></head><body><header><img src="icon.png" alt="Leuchtfakt"><h1>Connect TikTok</h1></header><nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<div id="out"><p>This page is used by the channel owner to connect their own TikTok account to the Leuchtfakt Uploader.</p>
+<p>Requested permissions: basic profile info, upload and publish the owner's own videos, read the owner's own video list and statistics.</p>
+<p><a class="btn" id="login" href="#">Login with TikTok</a></p></div>
+<script>
+const p=new URLSearchParams(location.search);
+const CLIENT_KEY='awz4te3mdo5nwd2t';
+const REDIRECT=location.origin+location.pathname;
+const st=Math.random().toString(36).slice(2);
+const a=document.getElementById('login');
+if(a){a.href='https://www.tiktok.com/v2/auth/authorize/?client_key='+CLIENT_KEY+'&scope='+encodeURIComponent('user.info.basic,video.upload,video.publish,video.list')+'&response_type=code&redirect_uri='+encodeURIComponent(REDIRECT)+'&state='+st;}
+const out=document.getElementById('out');
+if(p.get('code')){
+  out.innerHTML='<p><strong>TikTok account connected.</strong> Copy this one-time code into the private build setup within a few minutes:</p><p><code id="c"></code></p>';
+  document.getElementById('c').textContent=p.get('code');
+} else if(p.get('error')){
+  out.innerHTML='<p>Connection cancelled: <code id="e"></code></p>';
+  document.getElementById('e').textContent=p.get('error_description')||p.get('error');
+}
+</script>
+<footer>Leuchtfakt – a German-language science shorts channel run by an individual creator (GitHub: minicrepi). Last updated: 28 November 2026.</footer></body></html>
