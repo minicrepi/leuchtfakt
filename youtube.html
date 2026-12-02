@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect YouTube</title><link rel="stylesheet" href="style.css"></head><body><header><img src="icon.png" alt="Leuchtfakt"><h1>Connect YouTube</h1></header><nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<div id="out"><p>This page is used by the channel owner to connect their own YouTube channel to the Leuchtfakt Uploader.</p>
+<p>Requested permissions: upload videos to the owner's own channel and read the statistics of the owner's own videos.</p>
+<p><a class="btn" id="login" href="#">Sign in with Google</a></p></div>
+<script>
+const p=new URLSearchParams(location.search);
+const CLIENT_ID='809002335730-823so4590kr7hio6npcdait771euvcb2.apps.googleusercontent.com';
+const REDIRECT=location.origin+location.pathname;
+const a=document.getElementById('login');
+if(a){a.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(CLIENT_ID)+'&redirect_uri='+encodeURIComponent(REDIRECT)+'&response_type=code&access_type=offline&prompt=consent&scope='+encodeURIComponent('https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly');}
+const out=document.getElementById('out');
+if(p.get('code')){
+  out.innerHTML='<p><strong>YouTube account connected.</strong> Copy this one-time code into the private build setup within a few minutes:</p><p><code id="c"></code></p>';
+  document.getElementById('c').textContent=p.get('code');
+} else if(p.get('error')){
+  out.innerHTML='<p>Connection cancelled: <code id="e"></code></p>';
+  document.getElementById('e').textContent=p.get('error');
+}
+</script>
+<footer>Leuchtfakt – a German-language science shorts channel run by an individual creator (GitHub: minicrepi). Last updated: 2 December 2026.</footer></body></html>
